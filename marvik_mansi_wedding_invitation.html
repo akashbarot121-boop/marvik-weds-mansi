@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marvik &amp; Mansi | Wedding Invitation</title>
+  <meta name="description" content="You're invited to the wedding of Marvik & Mansi — Two hearts, one journey, and a celebration of love." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes (Script), Cinzel (Uppercase Serif), Cormorant Garamond & Lato -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: {
+              50: '#fdfaf3',
+              100: '#faf3e6',
+              200: '#f2e4cc',
+              300: '#e7d3b0',
+              400: '#d8bc8e',
+            },
+            bronze: {
+              400: '#c7a56e',
+              500: '#b8925a',
+              600: '#8c6a38',
+              700: '#6b4e27',
+              800: '#4e371a',
+            },
+            skyPastel: {
+              top: '#b8cfe5',
+              mid: '#e6dfd7',
+              peach: '#f8dfc2',
+            },
+            pond: {
+              deep: '#1f3a3a',
+              mid: '#2d4f4f',
+              light: '#3d6b68',
+              shimmer: '#6e9c96',
+            }
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            display: ['"Cinzel"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Lato"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --sand-bg: #faf3e6;
+      --sand-card: #f2e4cc;
+      --bronze-gold: #b8925a;
+      --bronze-deep: #6b4e27;
+      --pond-deep: #2d4f4f;
+    }
+
+    body {
+      background-color: var(--sand-bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(248, 223, 194, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(184, 207, 229, 0.25) 0%, transparent 45%),
+        linear-gradient(180deg, #faf3e6 0%, #f5ebd8 50%, #faf3e6 100%);
+      color: #553c20;
+      overflow-x: hidden;
+    }
+
+    /* Palace Courtyard Arch Sky Gradient */
+    .palace-sky {
+      background: linear-gradient(180deg,
+        #b8cfe5 0%,
+        #cfdbdf 28%,
+        #ebe2d5 54%,
+        #f8dfc2 82%,
+        #f5d5ae 100%
+      );
+    }
+
+    /* Ornate Sandstone Card */
+    .palace-card {
+      background: linear-gradient(180deg, rgba(253, 250, 243, 0.96) 0%, rgba(248, 239, 222, 0.94) 100%);
+      border: 1px solid rgba(184, 146, 90, 0.5);
+      box-shadow:
+        0 14px 36px -12px rgba(107, 78, 39, 0.14),
+        inset 0 0 0 4px rgba(253, 250, 243, 0.92),
+        inset 0 0 0 5px rgba(184, 146, 90, 0.3);
+    }
+
+    /* Elegant Bronze-Gold Button */
+    .bronze-btn {
+      background: linear-gradient(135deg, #8c6a38 0%, #6b4e27 100%);
+      border: 1px solid #d8bc8e;
+      color: #fdfaf3;
+      box-shadow: 0 8px 20px rgba(107, 78, 39, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .bronze-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(107, 78, 39, 0.32);
+      filter: brightness(1.06);
+    }
+
+    /* Water Ripple Shimmer on Lotus Pond */
+    .lotus-pond-bg {
+      background: linear-gradient(180deg,
+        #1e3838 0%,
+        #2d4f4f 35%,
+        #3d6b68 68%,
+        #213c3c 100%
+      );
+      position: relative;
+      overflow: hidden;
+    }
+    .lotus-pond-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 2px,
+          transparent 2px,
+          transparent 10px
+        );
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Floating Blossom Petals */
+    #petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -30px;
+      border-radius: 150% 0 150% 0;
+      opacity: 0;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.55; }
+      85% { opacity: 0.4; }
+      100% { transform: translateY(108vh) translateX(var(--sway, 40px)) rotate(320deg); opacity: 0; }
+    }
+
+    /* Gentle Lotus Float */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .float-slow { animation: gentleFloat 4.8s ease-in-out infinite; }
+    .float-slower { animation: gentleFloat 6.2s ease-in-out infinite 1s; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gold hairline divider */
+    .hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(184, 146, 90, 0.7) 50%, transparent 100%);
+    }
+
+    /* Print friendliness */
+    @media print {
+      #petals-container, .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-bronze-600 selection:text-sand-50">
+
+  <!-- Subtle Floating Blossom Petals -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <main class="relative z-10">
+
+    <!-- ==================== HERO SECTION: PALACE ARCH & LOTUS POND ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center p-2 sm:p-6">
+      <div class="relative w-full max-w-[560px] mx-auto rounded-[2rem] overflow-hidden shadow-[0_24px_60px_-15px_rgba(78,55,26,0.28)] border border-bronze-400/60 bg-sand-100">
+
+        <!-- Outer Frame Border -->
+        <div class="relative palace-sky pt-12 sm:pt-16 pb-0 px-4 sm:px-8 text-center">
+
+          <!-- Decorative Scalloped Mughal Jharokha Arch Overlay (Top & Sides) -->
+          <svg class="absolute inset-x-0 top-0 w-full h-auto pointer-events-none select-none z-10" viewBox="0 0 600 720" fill="none" preserveAspectRatio="xMidYMin slice">
+            <defs>
+              <linearGradient id="sandFrame" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#faf3e6" />
+                <stop offset="50%" stop-color="#f2e4cc" />
+                <stop offset="100%" stop-color="#e8d5b6" />
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d8bc8e" />
+                <stop offset="50%" stop-color="#b8925a" />
+                <stop offset="100%" stop-color="#8c6a38" />
+              </linearGradient>
+            </defs>
+
+            <!-- Outer Sandstone Arch Mask -->
+            <path d="
+              M0,0 H600 V720 H560 V330
+              C560,290 548,265 526,252
+              C526,220 508,195 480,185
+              C482,155 462,130 434,124
+              C424,96 396,76 364,74
+              C345,48 318,32 300,18
+              C282,32 255,48 236,74
+              C204,76 176,96 166,124
+              C138,130 118,155 120,185
+              C92,195 74,220 74,252
+              C52,265 40,290 40,330
+              V720 H0 Z"
+              fill="url(#sandFrame)" />
+
+            <!-- Inner Antique Gold Border Following the Arch -->
+            <path d="
+              M44,720 V330
+              C44,292 55,268 77,255
+              C77,223 95,198 123,188
+              C121,158 141,134 169,128
+              C179,100 207,80 239,78
+              C258,52 283,37 300,24
+              C317,37 342,52 361,78
+              C393,80 421,100 431,128
+              C459,134 479,158 477,188
+              C505,198 523,223 523,255
+              C545,268 556,292 556,330
+              V720"
+              stroke="url(#goldTrim)" stroke-width="2.2" fill="none" />
+
+            <!-- Outer Rectangular Gold Frame -->
+            <rect x="14" y="14" width="572" height="692" rx="8" stroke="#b8925a" stroke-width="1.2" opacity="0.6" />
+
+            <!-- Upper Left Floral Vine Corner Accent -->
+            <g opacity="0.88" stroke="#b8925a" stroke-width="1" fill="#fdfaf3">
+              <path d="M40,52 C70,48 95,70 112,98" stroke="#b8925a" fill="none" />
+              <path d="M68,46 C85,35 112,42 128,58" stroke="#b8925a" fill="none" />
+              <path d="M36,88 C55,95 68,112 72,135" stroke="#b8925a" fill="none" />
+              <!-- Delicate Blossoms -->
+              <circle cx="58" cy="54" r="6" />
+              <circle cx="58" cy="54" r="2" fill="#d8bc8e" />
+              <circle cx="92" cy="48" r="5" />
+              <circle cx="92" cy="48" r="1.8" fill="#d8bc8e" />
+              <circle cx="114" cy="72" r="5.5" />
+              <circle cx="114" cy="72" r="1.8" fill="#d8bc8e" />
+              <circle cx="52" cy="96" r="5" />
+              <circle cx="52" cy="96" r="1.8" fill="#d8bc8e" />
+              <circle cx="76" cy="78" r="7" />
+              <circle cx="76" cy="78" r="2.2" fill="#c7a56e" />
+            </g>
+
+            <!-- Upper Right Floral Vine Corner Accent (Mirrored) -->
+            <g transform="translate(600, 0) scale(-1, 1)" opacity="0.88" stroke="#b8925a" stroke-width="1" fill="#fdfaf3">
+              <path d="M40,52 C70,48 95,70 112,98" stroke="#b8925a" fill="none" />
+              <path d="M68,46 C85,35 112,42 128,58" stroke="#b8925a" fill="none" />
+              <path d="M36,88 C55,95 68,112 72,135" stroke="#b8925a" fill="none" />
+              <circle cx="58" cy="54" r="6" />
+              <circle cx="58" cy="54" r="2" fill="#d8bc8e" />
+              <circle cx="92" cy="48" r="5" />
+              <circle cx="92" cy="48" r="1.8" fill="#d8bc8e" />
+              <circle cx="114" cy="72" r="5.5" />
+              <circle cx="114" cy="72" r="1.8" fill="#d8bc8e" />
+              <circle cx="52" cy="96" r="5" />
+              <circle cx="52" cy="96" r="1.8" fill="#d8bc8e" />
+              <circle cx="76" cy="78" r="7" />
+              <circle cx="76" cy="78" r="2.2" fill="#c7a56e" />
+            </g>
+
+            <!-- Side Pillar Fluting -->
+            <line x1="28" y1="330" x2="28" y2="720" stroke="#c7a56e" stroke-width="1" opacity="0.55" />
+            <line x1="572" y1="330" x2="572" y2="720" stroke="#c7a56e" stroke-width="1" opacity="0.55" />
+          </svg>
+
+          <!-- Hero Typography Inside the Palace Arch -->
+          <div class="relative z-20 pt-24 sm:pt-28 pb-6 max-w-sm mx-auto">
+            <p class="font-display text-[11px] sm:text-xs tracking-[0.28em] text-bronze-700 uppercase font-semibold">
+              You're Invited To
+            </p>
+            <p class="font-display text-[11px] sm:text-xs tracking-[0.26em] text-bronze-700 uppercase font-semibold mt-1">
+              The Wedding Of
+            </p>
+
+            <!-- Romantic Script Couple Names -->
+            <div class="mt-4 mb-5 select-none">
+              <h1 class="font-script text-6xl sm:text-7xl text-bronze-700 leading-[0.88] drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+                Marvik
+              </h1>
+              <span class="block font-serif italic text-2xl sm:text-3xl text-bronze-600 -my-1">&amp;</span>
+              <h1 class="font-script text-6xl sm:text-7xl text-bronze-700 leading-[0.88] drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+                Mansi
+              </h1>
+            </div>
+
+            <!-- Subtle Courtyard Jali Railing Divider -->
+            <div class="relative my-5 flex items-center justify-center opacity-70">
+              <svg class="w-full max-w-[290px] h-6 text-bronze-500" viewBox="0 0 300 24" fill="none" stroke="currentColor" stroke-width="1">
+                <line x1="0" y1="4" x2="300" y2="4" />
+                <line x1="0" y1="20" x2="300" y2="20" />
+                <path d="M10 4L25 20M25 4L10 20M40 4L55 20M55 4L40 20M70 4L85 20M85 4L70 20M100 4L115 20M115 4L100 20M130 4L145 20M145 4L130 20M160 4L175 20M175 4L160 20M190 4L205 20M205 4L190 20M220 4L235 20M235 4L220 20M250 4L265 20M265 4L250 20M280 4L295 20M295 4L280 20" stroke-width="0.7" />
+              </svg>
+            </div>
+
+            <!-- Romantic Tagline & Subtitle -->
+            <p class="font-serif italic text-lg sm:text-xl text-bronze-800 leading-snug">
+              Two hearts, one journey, and<br />a celebration of love!
+            </p>
+            <p class="mt-3 font-serif text-base sm:text-[17px] text-bronze-700 leading-relaxed">
+              We're so excited to have you with<br />us on our special day.
+            </p>
+            <p class="mt-4 font-serif text-sm sm:text-base text-bronze-800 leading-relaxed">
+              Scroll down to access all the details of the<br />
+              <span class="font-semibold tracking-wide">Events | Location | Date &amp; Time.</span>
+            </p>
+            <p class="mt-4 font-serif italic text-lg text-bronze-800">
+              Can't wait to celebrate with you!
+            </p>
+
+            <!-- Small White Floral Urns Flanking Bottom -->
+            <div class="mt-5 flex items-end justify-between px-1 sm:px-3">
+              <!-- Left Floral Urn SVG -->
+              <svg class="w-12 h-14 text-bronze-500" viewBox="0 0 60 72" fill="none">
+                <g fill="#fdfaf3" stroke="#b8925a" stroke-width="0.9">
+                  <circle cx="22" cy="18" r="6" /><circle cx="30" cy="13" r="6.5" /><circle cx="38" cy="18" r="6" />
+                  <circle cx="16" cy="24" r="5" /><circle cx="30" cy="22" r="5.5" /><circle cx="44" cy="24" r="5" />
+                </g>
+                <path d="M16 30H44L40 46C39 51 35 54 30 54C25 54 21 51 20 46L16 30Z" fill="#f2e4cc" stroke="#b8925a" stroke-width="1.2" />
+                <path d="M24 54H36L39 66H21L24 54Z" fill="#e7d3b0" stroke="#b8925a" stroke-width="1.2" />
+                <line x1="18" y1="67" x2="42" y2="67" stroke="#8c6a38" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+
+              <!-- Scroll Down Button -->
+              <a href="#countdown-section" class="no-print mb-2 inline-flex flex-col items-center text-bronze-700 hover:text-bronze-800 transition-colors">
+                <span class="font-display text-[10px] tracking-[0.25em] uppercase font-semibold">Explore</span>
+                <svg class="w-5 h-5 mt-1 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <!-- Right Floral Urn SVG -->
+              <svg class="w-12 h-14 text-bronze-500" viewBox="0 0 60 72" fill="none">
+                <g fill="#fdfaf3" stroke="#b8925a" stroke-width="0.9">
+                  <circle cx="22" cy="18" r="6" /><circle cx="30" cy="13" r="6.5" /><circle cx="38" cy="18" r="6" />
+                  <circle cx="16" cy="24" r="5" /><circle cx="30" cy="22" r="5.5" /><circle cx="44" cy="24" r="5" />
+                </g>
+                <path d="M16 30H44L40 46C39 51 35 54 30 54C25 54 21 51 20 46L16 30Z" fill="#f2e4cc" stroke="#b8925a" stroke-width="1.2" />
+                <path d="M24 54H36L39 66H21L24 54Z" fill="#e7d3b0" stroke="#b8925a" stroke-width="1.2" />
+                <line x1="18" y1="67" x2="42" y2="67" stroke="#8c6a38" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Serene Dark Teal Lotus Pond Motif -->
+          <div class="relative -mx-4 sm:-mx-8 h-24 sm:h-28 lotus-pond-bg border-t-4 border-sand-300">
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice">
+              <!-- Water highlights -->
+              <ellipse cx="140" cy="70" rx="90" ry="6" fill="#6e9c96" opacity="0.18" />
+              <ellipse cx="420" cy="52" rx="110" ry="5" fill="#6e9c96" opacity="0.15" />
+              <ellipse cx="300" cy="96" rx="140" ry="7" fill="#6e9c96" opacity="0.14" />
+
+              <!-- Lily Pads -->
+              <ellipse cx="95" cy="88" rx="34" ry="9" fill="#5e7648" opacity="0.88" />
+              <ellipse cx="220" cy="64" rx="28" ry="7" fill="#4f663c" opacity="0.85" />
+              <ellipse cx="370" cy="92" rx="32" ry="8" fill="#5e7648" opacity="0.88" />
+              <ellipse cx="510" cy="78" rx="36" ry="9" fill="#4f663c" opacity="0.85" />
+              <ellipse cx="285" cy="48" rx="20" ry="5" fill="#5e7648" opacity="0.78" />
+
+              <!-- Lotus 1 (Left) -->
+              <g transform="translate(102, 54)" class="float-slow">
+                <ellipse cx="0" cy="14" rx="22" ry="6" fill="#4b6339" opacity="0.9" />
+                <path d="M0 0 C-8 6 -16 10 -20 12 C-12 14 -5 14 0 12 C5 14 12 14 20 12 C16 10 8 6 0 0Z" fill="#f5d9da" />
+                <path d="M0 -6 C-6 2 -11 8 -14 12 C-6 13 6 13 14 12 C11 8 6 2 0 -6Z" fill="#fdf5f5" />
+                <path d="M0 -10 C-3 -2 -6 6 -7 11 C-2 12 2 12 7 11 C6 6 3 -2 0 -10Z" fill="#ffffff" />
+                <circle cx="0" cy="5" r="2.5" fill="#e6b85c" />
+              </g>
+
+              <!-- Lotus 2 (Center-Left) -->
+              <g transform="translate(215, 38) scale(0.82)" class="float-slower">
+                <path d="M0 0 C-8 6 -16 10 -20 12 C-12 14 -5 14 0 12 C5 14 12 14 20 12 C16 10 8 6 0 0Z" fill="#f5d9da" />
+                <path d="M0 -6 C-6 2 -11 8 -14 12 C-6 13 6 13 14 12 C11 8 6 2 0 -6Z" fill="#fdf5f5" />
+                <path d="M0 -10 C-3 -2 -6 6 -7 11 C-2 12 2 12 7 11 C6 6 3 -2 0 -10Z" fill="#ffffff" />
+                <circle cx="0" cy="5" r="2.5" fill="#e6b85c" />
+              </g>
+
+              <!-- Lotus 3 (Center-Right) -->
+              <g transform="translate(390, 52) scale(0.95)" class="float-slow">
+                <ellipse cx="0" cy="14" rx="22" ry="6" fill="#4b6339" opacity="0.9" />
+                <path d="M0 0 C-8 6 -16 10 -20 12 C-12 14 -5 14 0 12 C5 14 12 14 20 12 C16 10 8 6 0 0Z" fill="#f3cfd2" />
+                <path d="M0 -6 C-6 2 -11 8 -14 12 C-6 13 6 13 14 12 C11 8 6 2 0 -6Z" fill="#fdf5f5" />
+                <path d="M0 -10 C-3 -2 -6 6 -7 11 C-2 12 2 12 7 11 C6 6 3 -2 0 -10Z" fill="#ffffff" />
+                <circle cx="0" cy="5" r="2.5" fill="#e6b85c" />
+              </g>
+
+              <!-- Lotus 4 (Right) -->
+              <g transform="translate(498, 42) scale(0.86)" class="float-slower">
+                <path d="M0 0 C-8 6 -16 10 -20 12 C-12 14 -5 14 0 12 C5 14 12 14 20 12 C16 10 8 6 0 0Z" fill="#f5d9da" />
+                <path d="M0 -6 C-6 2 -11 8 -14 12 C-6 13 6 13 14 12 C11 8 6 2 0 -6Z" fill="#fdf5f5" />
+                <path d="M0 -10 C-3 -2 -6 6 -7 11 C-2 12 2 12 7 11 C6 6 3 -2 0 -10Z" fill="#ffffff" />
+                <circle cx="0" cy="5" r="2.5" fill="#e6b85c" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1: COUNTDOWN & SAVE THE DATE ==================== -->
+    <section id="countdown-section" class="py-14 px-4">
+      <div class="max-w-2xl mx-auto palace-card rounded-3xl p-7 sm:p-10 text-center reveal">
+        <p class="font-display text-xs tracking-[0.25em] text-bronze-600 uppercase font-semibold">
+          Tuesday, January 26, 2027 • 7:30 PM IST
+        </p>
+        <h2 class="mt-2 font-script text-4xl sm:text-5xl text-bronze-700">
+          Counting Down to Forever
+        </h2>
+        <div class="hairline my-4 max-w-xs mx-auto"></div>
+
+        <!-- Live Countdown Grid -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto mt-6">
+          <div class="rounded-2xl bg-sand-50 border border-bronze-400/50 py-3 px-1 shadow-sm">
+            <div id="cd-days" class="font-display text-2xl sm:text-3xl font-bold text-bronze-700">00</div>
+            <div class="text-[11px] sm:text-xs font-display tracking-widest uppercase text-bronze-600 mt-0.5">Days</div>
+          </div>
+          <div class="rounded-2xl bg-sand-50 border border-bronze-400/50 py-3 px-1 shadow-sm">
+            <div id="cd-hours" class="font-display text-2xl sm:text-3xl font-bold text-bronze-700">00</div>
+            <div class="text-[11px] sm:text-xs font-display tracking-widest uppercase text-bronze-600 mt-0.5">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-sand-50 border border-bronze-400/50 py-3 px-1 shadow-sm">
+            <div id="cd-minutes" class="font-display text-2xl sm:text-3xl font-bold text-bronze-700">00</div>
+            <div class="text-[11px] sm:text-xs font-display tracking-widest uppercase text-bronze-600 mt-0.5">Mins</div>
+          </div>
+          <div class="rounded-2xl bg-sand-50 border border-bronze-400/50 py-3 px-1 shadow-sm">
+            <div id="cd-seconds" class="font-display text-2xl sm:text-3xl font-bold text-bronze-700">00</div>
+            <div class="text-[11px] sm:text-xs font-display tracking-widest uppercase text-bronze-600 mt-0.5">Secs</div>
+          </div>
+        </div>
+
+        <button type="button" onclick="downloadICS()"
+          class="no-print bronze-btn mt-8 inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full font-display text-xs sm:text-sm tracking-widest uppercase font-semibold">
+          <svg class="w-4 h-4 text-sand-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>Save the Date (.ics)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: COUPLE & FAMILIES ==================== -->
+    <section id="couple" class="py-12 px-4">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <p class="font-serif italic text-base sm:text-lg text-bronze-600 mb-6">
+          “With the blessings of our Kuldevi Maa and elders”
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Groom Card -->
+          <div class="palace-card rounded-3xl p-7 sm:p-8">
+            <p class="font-display text-[11px] tracking-[0.25em] text-bronze-600 uppercase font-semibold">The Groom</p>
+            <h3 class="mt-2 font-script text-4xl sm:text-5xl text-bronze-700">Chi. Marvik</h3>
+            <div class="hairline my-4 max-w-[120px] mx-auto"></div>
+            <p class="font-serif text-base sm:text-lg text-bronze-800 leading-relaxed">
+              Son of<br />
+              <span class="font-semibold">Smt. Sadgunaben &amp; Shri Yogeshbhai Ambalal Patel</span>
+            </p>
+            <p class="mt-2 text-xs text-bronze-600 tracking-wide">
+              Native: Mudavdekh, Dist. Mahisagar • Residence: Ahmedabad
+            </p>
+          </div>
+
+          <!-- Bride Card -->
+          <div class="palace-card rounded-3xl p-7 sm:p-8">
+            <p class="font-display text-[11px] tracking-[0.25em] text-bronze-600 uppercase font-semibold">The Bride</p>
+            <h3 class="mt-2 font-script text-4xl sm:text-5xl text-bronze-700">Chi. Mansi</h3>
+            <div class="hairline my-4 max-w-[120px] mx-auto"></div>
+            <p class="font-serif text-base sm:text-lg text-bronze-800 leading-relaxed">
+              Daughter of<br />
+              <span class="font-semibold">Smt. Sadhnaben &amp; Shri Rajeshbhai</span>
+            </p>
+            <p class="mt-2 text-xs text-bronze-600 tracking-wide">
+              Residence: Ahmedabad
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: WEDDING EVENTS TIMELINE ==================== -->
+    <section id="events" class="py-14 px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="font-display text-xs tracking-[0.28em] text-bronze-600 uppercase font-semibold">
+            Schedule of Celebrations
+          </p>
+          <h2 class="mt-2 font-script text-5xl sm:text-6xl text-bronze-700">
+            Wedding Events
+          </h2>
+          <div class="flex items-center justify-center gap-3 mt-3">
+            <span class="h-px w-14 bg-bronze-400/70"></span>
+            <svg class="w-4 h-4 text-bronze-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+            <span class="h-px w-14 bg-bronze-400/70"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- 1. Mosalu -->
+          <article class="palace-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-pond-mid text-sand-50 font-display text-[10px] tracking-widest uppercase font-semibold">
+                  Sat, Jan 23, 2027
+                </span>
+                <span class="text-xs font-serif italic text-bronze-600">Posh Vad Ekam</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-bronze-700">Mosalu</h3>
+              <p class="text-xs text-bronze-600 font-medium mb-4">Maternal Uncle's Ceremony • Samvat 2083</p>
+
+              <ul class="space-y-2 text-sm border-t border-bronze-400/30 pt-4">
+                <li class="flex justify-between gap-2">
+                  <span class="font-semibold text-bronze-800">Mameru</span>
+                  <span class="text-bronze-700 font-medium">9:30 AM</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="font-semibold text-bronze-800">Lunch (Bhojan Samarambh)</span>
+                  <span class="text-bronze-700 font-medium">10:30 AM</span>
+                </li>
+              </ul>
+
+              <div class="mt-4 pt-3 border-t border-bronze-400/30 flex items-start gap-2.5 text-sm text-bronze-800">
+                <svg class="w-4 h-4 text-bronze-500 mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 21s-7-4.5-7-11a7 7 0 1114 0c0 6.5-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                <span>At Po. Mudavdekh, Dist. Mahisagar</span>
+              </div>
+
+              <!-- Mosal Paksh & Darshanabhilashi -->
+              <div class="mt-4 pt-3 border-t border-bronze-400/25 text-xs text-bronze-700 space-y-2 leading-relaxed">
+                <p>
+                  <span class="font-semibold text-bronze-800 uppercase tracking-wider">Mosal Paksh (Kanesar - Paheli Muvadi):</span><br />
+                  Shri Jayantibhai Shivabhai Patel, Shri Dineshbhai Shivabhai Patel, Shri Mahendrabhai Shivabhai Patel
+                </p>
+                <p>
+                  <span class="font-semibold text-bronze-800 uppercase tracking-wider">Darshanabhilashi:</span><br />
+                  Shri Pravinbhai Ambalal Patel, Dr. Kalpanaben Pravinbhai Patel, Late Shri Motibhai Ranchhodbhai Patel, Smt. Vinaben Motibhai Patel
+                </p>
+              </div>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Mudavdekh,+Mahisagar,+Gujarat" target="_blank" rel="noopener noreferrer"
+              class="no-print mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-sand-200/80 hover:bg-pond-mid hover:text-sand-50 text-bronze-800 border border-bronze-400/50 text-xs font-display tracking-widest uppercase font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+          </article>
+
+          <!-- 2. Auspicious Rituals -->
+          <article class="palace-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-pond-mid text-sand-50 font-display text-[10px] tracking-widest uppercase font-semibold">
+                  Mon, Jan 25, 2027
+                </span>
+                <span class="text-xs font-serif italic text-bronze-600">Posh Vad Trij</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-bronze-700">Auspicious Rituals</h3>
+              <p class="text-xs text-bronze-600 font-medium mb-4">Mangalik Prasango • Samvat 2083</p>
+
+              <ul class="space-y-2.5 text-sm border-t border-bronze-400/30 pt-4">
+                <li class="flex justify-between gap-2">
+                  <span class="font-semibold text-bronze-800">Ganesh Sthapna</span>
+                  <span class="text-bronze-700 font-medium">8:10 AM</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="font-semibold text-bronze-800">Mandap Muhurat</span>
+                  <span class="text-bronze-700 font-medium">8:30 AM</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="font-semibold text-bronze-800">Grah Shanti</span>
+                  <span class="text-bronze-700 font-medium">9:30 AM</span>
+                </li>
+              </ul>
+
+              <div class="mt-4 pt-3 border-t border-bronze-400/30 flex items-start gap-2.5 text-sm text-bronze-800">
+                <svg class="w-4 h-4 text-bronze-500 mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 21s-7-4.5-7-11a7 7 0 1114 0c0 6.5-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                <span>A-22, Mangalam Society Part-2, Opp. Mangaleshwar Mahadev, Ghodasar, Ahmedabad</span>
+              </div>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Mangalam+Society+Part+2,+Opp+Mangaleshwar+Mahadev,+Ghodasar,+Ahmedabad" target="_blank" rel="noopener noreferrer"
+              class="no-print mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-sand-200/80 hover:bg-pond-mid hover:text-sand-50 text-bronze-800 border border-bronze-400/50 text-xs font-display tracking-widest uppercase font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+          </article>
+
+          <!-- 3. Garba & Dinner Night -->
+          <article class="palace-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-pond-mid text-sand-50 font-display text-[10px] tracking-widest uppercase font-semibold">
+                  Mon, Jan 25, 2027
+                </span>
+                <span class="text-xs font-serif italic text-bronze-600">Evening</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-bronze-700">Garba &amp; Dinner Night</h3>
+              <p class="text-xs text-bronze-600 font-medium mb-4">An Evening of Music, Dance &amp; Celebration</p>
+
+              <ul class="space-y-2.5 text-sm border-t border-bronze-400/30 pt-4">
+                <li class="flex justify-between gap-2">
+                  <span class="font-semibold text-bronze-800">Dinner</span>
+                  <span class="text-bronze-700 font-medium">7:00 PM</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="font-semibold text-bronze-800">Garba</span>
+                  <span class="text-bronze-700 font-medium">8:00 PM</span>
+                </li>
+              </ul>
+
+              <div class="mt-4 pt-3 border-t border-bronze-400/30 flex items-start gap-2.5 text-sm text-bronze-800">
+                <svg class="w-4 h-4 text-bronze-500 mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 21s-7-4.5-7-11a7 7 0 1114 0c0 6.5-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                <span>Bhagavan Banquet &amp; Restaurant, Opp. Swaminarayan School, Hathijan, Mahemdavad Road, Ahmedabad - 382445</span>
+              </div>
+
+              <p class="mt-3 pt-2.5 border-t border-bronze-400/20 text-xs text-bronze-600">
+                <span class="font-semibold uppercase tracking-wider text-bronze-700">Firm:</span> Aradhya Fragrance
+              </p>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Bhagavan+Banquet+and+Restaurant,+Opp+Swaminarayan+School,+Hathijan,+Ahmedabad+382445" target="_blank" rel="noopener noreferrer"
+              class="no-print mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-sand-200/80 hover:bg-pond-mid hover:text-sand-50 text-bronze-800 border border-bronze-400/50 text-xs font-display tracking-widest uppercase font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+          </article>
+
+          <!-- 4. The Wedding Day (Highlighted) -->
+          <article class="palace-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal hover:-translate-y-1 transition-transform duration-300 ring-2 ring-bronze-400/70">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-bronze-700 text-sand-50 font-display text-[10px] tracking-widest uppercase font-semibold shadow-sm">
+                  Tue, Jan 26, 2027
+                </span>
+                <span class="text-xs font-serif italic text-bronze-600">Posh Vad Pancham</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-bronze-700">The Wedding Day</h3>
+              <p class="text-xs text-bronze-600 font-medium mb-4">Shubh Vivah • Samvat 2083</p>
+
+              <ul class="space-y-2.5 text-sm border-t border-bronze-400/35 pt-4">
+                <li class="flex justify-between gap-2">
+                  <span class="font-semibold text-bronze-800">Jaan Prasthan (Procession)</span>
+                  <span class="text-bronze-700 font-medium">4:00 PM</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="font-semibold text-bronze-800">Hastmelap (Wedding Ceremony)</span>
+                  <span class="text-bronze-800 font-bold">7:30 PM</span>
+                </li>
+              </ul>
+
+              <div class="mt-4 pt-3 border-t border-bronze-400/35 flex items-start gap-2.5 text-sm text-bronze-800">
+                <svg class="w-4 h-4 text-bronze-500 mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 21s-7-4.5-7-11a7 7 0 1114 0c0 6.5-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                <span>Smruti Vatika, Behind Smruti Mandir, Canal Road, Ghodasar, Ahmedabad</span>
+              </div>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Smruti+Vatika,+Behind+Smruti+Mandir,+Canal+Road,+Ghodasar,+Ahmedabad" target="_blank" rel="noopener noreferrer"
+              class="no-print bronze-btn mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-display tracking-widest uppercase font-semibold">
+              <svg class="w-4 h-4 text-sand-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: FAMILY BLESSINGS & CONTACTS ==================== -->
+    <section id="family" class="py-14 px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10 reveal">
+          <p class="font-display text-xs tracking-[0.28em] text-bronze-600 uppercase font-semibold">
+            With Love &amp; Warmth
+          </p>
+          <h2 class="mt-2 font-script text-5xl sm:text-6xl text-bronze-700">
+            Family Blessings &amp; Contacts
+          </h2>
+          <div class="flex items-center justify-center gap-3 mt-3">
+            <span class="h-px w-14 bg-bronze-400/70"></span>
+            <svg class="w-4 h-4 text-bronze-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+            <span class="h-px w-14 bg-bronze-400/70"></span>
+          </div>
+        </div>
+
+        <!-- Blessings Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+          <div class="palace-card rounded-2xl p-6 text-center reveal">
+            <h3 class="font-display text-xs tracking-[0.2em] uppercase text-bronze-600 font-semibold mb-1.5">
+              With Blessings Of (Vadilona Ashirvad)
+            </h3>
+            <p class="font-serif text-lg sm:text-xl font-semibold text-bronze-800">
+              Shri Ambalal Lalbhai Patel
+            </p>
+          </div>
+          <div class="palace-card rounded-2xl p-6 text-center reveal">
+            <h3 class="font-display text-xs tracking-[0.2em] uppercase text-bronze-600 font-semibold mb-1.5">
+              Heavenly Blessings (Antarikshna Ashirvad)
+            </h3>
+            <p class="font-serif text-lg sm:text-xl font-semibold text-bronze-800">
+              Late Smt. Rukmaniben Ambalal Patel
+            </p>
+          </div>
+        </div>
+
+        <!-- Hosts / Invited By (Nimantrak) -->
+        <div class="palace-card rounded-3xl p-7 sm:p-9 text-center mb-6 reveal">
+          <span class="inline-block px-4 py-1 rounded-full bg-pond-mid text-sand-50 font-display text-[10px] tracking-[0.25em] uppercase font-semibold mb-3">
+            Hosts / Invited By (Nimantrak)
+          </span>
+          <p class="font-serif text-xl sm:text-2xl font-bold text-bronze-800">
+            Shri Yogeshbhai Ambalal Patel &amp; Smt. Sadgunaben Yogeshbhai Patel
+          </p>
+          <p class="mt-2 text-sm text-bronze-700 max-w-xl mx-auto">
+            A-22, Mangalam Society Part-2, Opp. Mangaleshwar Mahadev, Ghodasar, Ahmedabad
+          </p>
+
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <a href="tel:+919898972125"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sand-50 border border-bronze-400/60 hover:bg-pond-mid hover:text-sand-50 text-bronze-800 text-sm font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+              </svg>
+              <span>+91 98989 72125</span>
+            </a>
+            <a href="tel:+917927454504"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sand-50 border border-bronze-400/60 hover:bg-pond-mid hover:text-sand-50 text-bronze-800 text-sm font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+              </svg>
+              <span>+91 79274 54504</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Darshanabhilashi & Snehadheen -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="palace-card rounded-2xl p-6 text-center reveal">
+            <h3 class="font-display text-xs tracking-[0.2em] uppercase text-bronze-600 font-semibold mb-2">
+              Darshanabhilashi
+            </h3>
+            <div class="hairline my-2.5 max-w-[100px] mx-auto"></div>
+            <ul class="space-y-1.5 font-serif text-base text-bronze-800">
+              <li>Shri Pravinbhai Ambalal Patel</li>
+              <li>Dr. Kalpanaben Pravinbhai Patel</li>
+            </ul>
+          </div>
+
+          <div class="palace-card rounded-2xl p-6 text-center md:col-span-2 reveal">
+            <h3 class="font-display text-xs tracking-[0.2em] uppercase text-bronze-600 font-semibold mb-2">
+              With Best Compliments From (Snehadheen)
+            </h3>
+            <div class="hairline my-2.5 max-w-[140px] mx-auto"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 font-serif text-base text-bronze-800">
+              <p>Shri Nishant Pravinbhai Patel</p>
+              <p>Dr. Dishaben Nishant Patel</p>
+              <p>Shri Mihirkumar Hemalbhai Patel</p>
+              <p>Smt. Nishitaben Mihirkumar Patel</p>
+              <p>Aditya Nishant Patel</p>
+              <p>Nimay Nishant Patel</p>
+            </div>
+            <p class="mt-4 pt-3 border-t border-bronze-400/25 font-display text-xs tracking-[0.22em] uppercase text-bronze-700 font-semibold">
+              Shri Ambalal Lalbhai Patel Parivar
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER: MATCHING LOTUS POND ==================== -->
+    <footer class="mt-10">
+      <div class="text-center px-4 pb-8 reveal">
+        <p class="font-script text-4xl sm:text-5xl text-bronze-700">
+          We look forward to celebrating with you!
+        </p>
+        <p class="mt-2 font-display text-xs tracking-[0.28em] uppercase text-bronze-600 font-semibold">
+          #MarvikWedsMansi • 26 . 01 . 2027
+        </p>
+        <a href="#hero"
+          class="no-print mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-sand-50 border border-bronze-400/60 hover:bg-pond-mid hover:text-sand-50 text-bronze-800 font-display text-[11px] tracking-widest uppercase font-semibold transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 15l7-7 7 7" />
+          </svg>
+          <span>Back to Top</span>
+        </a>
+      </div>
+
+      <!-- Full-Width Serene Lotus Pond Footer -->
+      <div class="w-full h-24 sm:h-28 lotus-pond-bg border-t-4 border-sand-300">
+        <svg class="w-full h-full" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice">
+          <ellipse cx="260" cy="68" rx="140" ry="7" fill="#6e9c96" opacity="0.18" />
+          <ellipse cx="640" cy="48" rx="180" ry="6" fill="#6e9c96" opacity="0.14" />
+          <ellipse cx="960" cy="84" rx="160" ry="7" fill="#6e9c96" opacity="0.16" />
+
+          <ellipse cx="180" cy="86" rx="42" ry="10" fill="#5e7648" opacity="0.88" />
+          <ellipse cx="420" cy="62" rx="34" ry="8" fill="#4f663c" opacity="0.85" />
+          <ellipse cx="760" cy="88" rx="40" ry="10" fill="#5e7648" opacity="0.88" />
+          <ellipse cx="1020" cy="70" rx="38" ry="9" fill="#4f663c" opacity="0.85" />
+
+          <g transform="translate(200, 52)" class="float-slow">
+            <path d="M0 0 C-8 6 -16 10 -20 12 C-12 14 -5 14 0 12 C5 14 12 14 20 12 C16 10 8 6 0 0Z" fill="#f5d9da" />
+            <path d="M0 -6 C-6 2 -11 8 -14 12 C-6 13 6 13 14 12 C11 8 6 2 0 -6Z" fill="#fdf5f5" />
+            <path d="M0 -10 C-3 -2 -6 6 -7 11 C-2 12 2 12 7 11 C6 6 3 -2 0 -10Z" fill="#ffffff" />
+            <circle cx="0" cy="5" r="2.5" fill="#e6b85c" />
+          </g>
+          <g transform="translate(600, 44) scale(0.95)" class="float-slower">
+            <path d="M0 0 C-8 6 -16 10 -20 12 C-12 14 -5 14 0 12 C5 14 12 14 20 12 C16 10 8 6 0 0Z" fill="#f3cfd2" />
+            <path d="M0 -6 C-6 2 -11 8 -14 12 C-6 13 6 13 14 12 C11 8 6 2 0 -6Z" fill="#fdf5f5" />
+            <path d="M0 -10 C-3 -2 -6 6 -7 11 C-2 12 2 12 7 11 C6 6 3 -2 0 -10Z" fill="#ffffff" />
+            <circle cx="0" cy="5" r="2.5" fill="#e6b85c" />
+          </g>
+          <g transform="translate(995, 42) scale(0.88)" class="float-slow">
+            <path d="M0 0 C-8 6 -16 10 -20 12 C-12 14 -5 14 0 12 C5 14 12 14 20 12 C16 10 8 6 0 0Z" fill="#f5d9da" />
+            <path d="M0 -6 C-6 2 -11 8 -14 12 C-6 13 6 13 14 12 C11 8 6 2 0 -6Z" fill="#fdf5f5" />
+            <path d="M0 -10 C-3 -2 -6 6 -7 11 C-2 12 2 12 7 11 C6 6 3 -2 0 -10Z" fill="#ffffff" />
+            <circle cx="0" cy="5" r="2.5" fill="#e6b85c" />
+          </g>
+        </svg>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-pond-deep text-sand-50 border border-bronze-400/60 text-xs font-display tracking-widest uppercase shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Calendar invite downloaded!
+  </div>
+
+  <script>
+    // ==================== LIVE COUNTDOWN (26 JAN 2027, 7:30 PM IST) ====================
+    const weddingTimestamp = new Date('2027-01-26T19:30:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = weddingTimestamp - now;
+
+      if (diff <= 0) {
+        ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'].forEach((id) => {
+          document.getElementById(id).textContent = '00';
+        });
+        return;
+      }
+
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ==================== SAVE THE DATE (.ics DOWNLOAD) ====================
+    function downloadICS() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Marvik & Mansi Wedding//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:marvik-weds-mansi-20270126@wedding',
+        'DTSTAMP:20261217T070000Z',
+        'DTSTART:20270126T140000Z',
+        'DTEND:20270126T180000Z',
+        'SUMMARY:Marvik & Mansi - The Wedding Day (Hastmelap)',
+        'DESCRIPTION:Wedding Ceremony of Chi. Marvik & Chi. Mansi. Jaan Prasthan at 4:00 PM, Hastmelap at 7:30 PM.',
+        'LOCATION:Smruti Vatika, Behind Smruti Mandir, Canal Road, Ghodasar, Ahmedabad',
+        'STATUS:CONFIRMED',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Marvik-and-Mansi-Wedding.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2600);
+    }
+
+    // ==================== SUBTLE FLOATING BLOSSOM PETALS ====================
+    function initPetals() {
+      const container = document.getElementById('petals-container');
+      const colors = [
+        'rgba(248, 223, 194, 0.72)',
+        'rgba(245, 217, 218, 0.65)',
+        'rgba(216, 188, 142, 0.50)',
+        'rgba(255, 255, 255, 0.70)'
+      ];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'petal';
+        const size = 8 + Math.random() * 9;
+        el.style.width = `${size}px`;
+        el.style.height = `${size * 0.72}px`;
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = `${12 + Math.random() * 12}s`;
+        el.style.animationDelay = `${Math.random() * 9}s`;
+        el.style.setProperty('--sway', `${(Math.random() - 0.5) * 90}px`);
+        container.appendChild(el);
+      }
+    }
+
+    // ==================== SCROLL REVEAL ANIMATIONS ====================
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initPetals();
+      initReveal();
+    });
+  </script>
+</body>
+</html>
